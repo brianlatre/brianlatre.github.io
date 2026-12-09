@@ -1,0 +1,2 @@
+Prueba de escritura desde ChatGPT — 9 de diciembre de 2026.
+Este archivo verifica el acceso de escritura al repositorio sin modificar main.
