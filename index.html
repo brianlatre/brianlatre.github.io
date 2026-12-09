@@ -1,649 +1,243 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Brian Latre — Backend Developer | Python · FastAPI · Elasticsearch</title>
-    <meta
-      name="description"
-      content="Brian Latre — Backend Developer focused on Python, FastAPI, APIs, NLP, Elasticsearch, PostgreSQL and Docker. Professional experience building and maintaining production backend systems."
-    />
-    <meta name="color-scheme" content="light dark" />
-
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = stored ? stored : prefersDark ? "dark" : "light";
-          if (theme === "dark") document.documentElement.classList.add("dark");
-          document.documentElement.dataset.theme = theme;
-        } catch (e) {}
-      })();
-    </script>
-
-    <meta property="og:title" content="Brian Latre — Backend Developer" />
-    <meta
-      property="og:description"
-      content="Python · FastAPI · APIs · NLP · Elasticsearch · PostgreSQL · Docker"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://brianlatre.github.io/" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "system-ui", "sans-serif"],
-            },
-            colors: {
-              primary: {
-                50: "#eef6ff",
-                100: "#d9ecff",
-                200: "#bcdcfe",
-                300: "#90c5fd",
-                400: "#61a7fb",
-                500: "#3a86f7",
-                600: "#2566d9",
-                700: "#1d50ac",
-                800: "#1d4589",
-                900: "#1e3a6d",
-              },
-            },
-            boxShadow: {
-              soft: "0 10px 30px -10px rgba(2, 6, 23, 0.25)",
-            },
-          },
-        },
-      };
-    </script>
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M13 2L3 14h7l-1 8 11-13h-7l0-7z'/%3E%3C/svg%3E"
-    />
-
-    <style>
-      html,
-      body {
-        height: 100%;
-      }
-
-      .link-underline {
-        background-image: linear-gradient(currentColor, currentColor);
-        background-size: 0% 2px;
-        background-repeat: no-repeat;
-        background-position: left bottom;
-        transition: background-size 0.2s ease;
-      }
-
-      .link-underline:hover {
-        background-size: 100% 2px;
-      }
-    </style>
-  </head>
-
-  <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
-    <header
-      class="sticky top-0 z-50 border-b border-slate-200/50 bg-white/70 backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/50"
-    >
-      <div class="mx-auto max-w-6xl px-4">
-        <div class="flex items-center justify-between py-3">
-          <a href="#hero" class="flex items-center gap-3 font-semibold">
-            <span
-              class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white shadow-soft"
-              >BL</span
-            >
-            <span>Brian Latre</span>
-          </a>
-
-          <nav class="hidden items-center gap-6 text-sm md:flex">
-            <a href="#projects" class="link-underline">Projects</a>
-            <a href="#experience" class="link-underline">Experience</a>
-            <a href="#technologies" class="link-underline">Technologies</a>
-            <a href="#contact" class="link-underline">Contact</a>
-          </nav>
-
-          <div class="flex items-center gap-2">
-            <a
-              href="https://github.com/brianlatre"
-              target="_blank"
-              rel="noopener"
-              class="rounded-xl border border-slate-200/70 px-3 py-1.5 text-sm hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-900"
-              >GitHub</a
-            >
-            <button
-              id="themeToggle"
-              aria-label="Toggle theme"
-              class="rounded-xl border border-slate-200/70 p-2 hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-900"
-            >
-              <svg
-                id="icon-moon"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="hidden h-5 w-5"
-              >
-                <path
-                  d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
-                />
-              </svg>
-              <svg
-                id="icon-sun"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="hidden h-5 w-5"
-              >
-                <path d="M12 18a6 6 0 100-12 6 6 0 000 12z" />
-                <path
-                  fill-rule="evenodd"
-                  d="M12 2a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 17a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zm10-8a1 1 0 01-1 1h-2a1 1 0 110-2h2a1 1 0 011 1zM7 12a1 1 0 01-1 1H4a1 1 0 110-2h2a1 1 0 011 1zm12.364-6.364a1 1 0 010 1.414L18.95 7.464a1 1 0 11-1.414-1.414l.414-.414a1 1 0 011.414 0zM6.464 17.536a1 1 0 010 1.414l-.414.414A1 1 0 114.636 18.95l.414-.414a1 1 0 011.414 0zM18.95 18.95a1 1 0 01-1.414 0l-.414-.414A1 1 0 1118.536 17.12l.414.414a1 1 0 010 1.415zM5.05 5.05A1 1 0 106.464 6.464l-.414.414A1 1 0 104.636 5.05l.414-.414z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section id="hero" class="relative">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary-50/60 via-transparent to-transparent dark:from-primary-900/10"
-        ></div>
-
-        <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <div class="grid gap-10 md:grid-cols-2 md:items-center">
-            <div>
-              <p
-                class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary-600"
-              >
-                Backend Developer
-              </p>
-
-              <h1 class="text-3xl font-extrabold leading-tight md:text-5xl">
-                Python backend,
-                <span class="text-primary-600">APIs</span>,
-                <span class="text-primary-600">search</span>
-                and
-                <span class="text-primary-600">NLP systems</span>
-              </h1>
-
-              <p
-                class="mt-5 max-w-2xl text-base text-slate-600 dark:text-slate-300 md:text-lg"
-              >
-                I build and maintain production backend services with Python,
-                FastAPI and Falcon. My current work includes enterprise search,
-                NLP processing, PostgreSQL data pipelines, Elasticsearch
-                indexing and search APIs.
-              </p>
-
-              <div class="mt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href="#projects"
-                  class="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2.5 font-semibold text-white shadow-soft transition hover:-translate-y-0.5"
-                  >View projects →</a
-                >
-                <a
-                  href="#contact"
-                  class="inline-flex items-center gap-2 rounded-xl border border-slate-200/70 px-4 py-2.5 font-semibold hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-900"
-                  >Contact</a
-                >
-              </div>
-
-              <div
-                class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400"
-              >
-                <span
-                  class="rounded-lg border border-slate-200/70 px-2 py-1 dark:border-slate-800"
-                  >Based in Spain</span
-                >
-                <span
-                  class="rounded-lg border border-slate-200/70 px-2 py-1 dark:border-slate-800"
-                  >Remote-focused</span
-                >
-                <span
-                  class="rounded-lg border border-slate-200/70 px-2 py-1 dark:border-slate-800"
-                  >Open to international opportunities</span
-                >
-              </div>
-            </div>
-
-            <div class="relative">
-              <ul class="grid grid-cols-2 gap-3 text-sm">
-                <li
-                  class="rounded-2xl border border-slate-200/70 bg-white/80 p-4 text-slate-800 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-100"
-                >
-                  <b>Backend:</b>
-                  <span class="opacity-80"
-                    >Python, FastAPI, Falcon, Pydantic, SQLAlchemy</span
-                  >
-                </li>
-                <li
-                  class="rounded-2xl border border-slate-200/70 bg-white/80 p-4 text-slate-800 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-100"
-                >
-                  <b>Search & NLP:</b>
-                  <span class="opacity-80"
-                    >Elasticsearch, NLP, text summarization, information
-                    retrieval</span
-                  >
-                </li>
-                <li
-                  class="rounded-2xl border border-slate-200/70 bg-white/80 p-4 text-slate-800 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-100"
-                >
-                  <b>Data:</b>
-                  <span class="opacity-80"
-                    >PostgreSQL, SQL, SQL Server, data pipelines</span
-                  >
-                </li>
-                <li
-                  class="rounded-2xl border border-slate-200/70 bg-white/80 p-4 text-slate-800 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-100"
-                >
-                  <b>Infrastructure:</b>
-                  <span class="opacity-80">Docker, Linux, Git, CI/CD</span>
-                </li>
-                <li
-                  class="col-span-2 rounded-2xl border border-slate-200/70 bg-white/80 p-4 text-slate-800 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-100"
-                >
-                  <b>Previous full-stack experience:</b>
-                  <span class="opacity-80"
-                    >Vue.js, Nuxt.js, TypeScript, Vuetify</span
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <div class="flex items-end justify-between gap-6">
-          <div>
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.18em] text-primary-600"
-            >
-              Selected work
-            </p>
-            <h2 class="mt-1 text-2xl font-bold md:text-3xl">Projects</h2>
-          </div>
-        </div>
-
-        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <article
-            class="group rounded-2xl border border-primary-200 bg-white/80 p-5 transition hover:shadow-soft dark:border-primary-800 dark:bg-slate-900/40"
-          >
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-semibold">HowToSettings</h3>
-              <span
-                class="rounded-lg bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900/30 dark:text-primary-300"
-                >Automation + AI</span
-              >
-            </div>
-
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              Automated technical-guide platform that retrieves information
-              from official help centers, extracts and structures the relevant
-              content, and uses AI to transform it into publishable guides for
-              a statically generated Nuxt website.
-            </p>
-
-            <ul class="mt-4 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Web scraping</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Content extraction</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">AI integration</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Automation</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Nuxt</li>
-            </ul>
-
-            <div class="mt-4">
-              <a
-                class="link-underline text-sm"
-                href="https://howtosettings.com"
-                target="_blank"
-                rel="noopener"
-                >Visit live project →</a
-              >
-            </div>
-          </article>
-
-          <article
-            class="group rounded-2xl border border-slate-200/70 bg-white/80 p-5 transition hover:shadow-soft dark:border-slate-800 dark:bg-slate-900/40"
-          >
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-semibold">Unlive News</h3>
-              <span
-                class="rounded-lg bg-slate-100 px-2 py-1 text-xs font-medium dark:bg-slate-800"
-                >Automation</span
-              >
-            </div>
-
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              Automated news publishing platform combining source ingestion,
-              feeds and scraping with AI-assisted rewriting and SEO-oriented
-              publishing workflows.
-            </p>
-
-            <ul class="mt-4 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Automation</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Scraping</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Feeds</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">AI integration</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">MySQL</li>
-            </ul>
-
-            <div class="mt-4">
-              <a
-                class="link-underline text-sm"
-                href="https://unlivenews.com"
-                target="_blank"
-                rel="noopener"
-                >Visit live project →</a
-              >
-            </div>
-          </article>
-
-          <article
-            class="group rounded-2xl border border-slate-200/70 bg-white/80 p-5 transition hover:shadow-soft dark:border-slate-800 dark:bg-slate-900/40"
-          >
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-semibold">CompatibleSSD</h3>
-              <span
-                class="rounded-lg bg-slate-100 px-2 py-1 text-xs font-medium dark:bg-slate-800"
-                >Product logic</span
-              >
-            </div>
-
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              Compatibility-focused product that evaluates SSD suitability
-              from structured technical specifications and rule-based logic,
-              turning hardware data into practical compatibility results.
-            </p>
-
-            <ul class="mt-4 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Structured data</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Rule-based logic</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">Automation</li>
-              <li class="rounded-lg bg-slate-100 px-2 py-1 dark:bg-slate-800/70">SEO tooling</li>
-            </ul>
-
-            <div class="mt-4">
-              <a
-                class="link-underline text-sm"
-                href="https://compatiblessd.com"
-                target="_blank"
-                rel="noopener"
-                >Visit live project →</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="experience" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <p
-          class="text-sm font-semibold uppercase tracking-[0.18em] text-primary-600"
-        >
-          Professional background
-        </p>
-        <h2 class="mt-1 text-2xl font-bold md:text-3xl">Experience</h2>
-
-        <ol
-          class="relative mt-8 border-s border-slate-200/70 dark:border-slate-800"
-        >
-          <li class="ms-4">
-            <div
-              class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full bg-primary-600"
-            ></div>
-
-            <h3 class="text-lg font-semibold">
-              Software Engineer — NTT DATA Europe & Latam
-            </h3>
-            <p class="text-sm text-slate-500">
-              Feb 2026 — Present · Spain · Hybrid
-            </p>
-
-            <ul
-              class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300"
-            >
-              <li>
-                Develop and maintain Python backend services for enterprise
-                search and NLP systems.
-              </li>
-              <li>
-                Process and enrich document data using NLP techniques,
-                including text summarization and transformation into
-                structured, search-ready data.
-              </li>
-              <li>
-                Build data pipelines that retrieve structured data from
-                PostgreSQL using SQL, transform it for search, and index the
-                resulting information in Elasticsearch.
-              </li>
-              <li>
-                Develop and maintain APIs that receive text-based search
-                queries, retrieve relevant information from Elasticsearch, and
-                return results to downstream applications.
-              </li>
-              <li>
-                Work with FastAPI, Falcon, Dockerized environments, service
-                integrations and existing production Python codebases.
-              </li>
-            </ul>
-          </li>
-
-          <li class="ms-4 mt-8">
-            <div
-              class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full bg-primary-600"
-            ></div>
-
-            <h3 class="text-lg font-semibold">
-              Software Developer — Alumbra Energía
-            </h3>
-            <p class="text-sm text-slate-500">
-              Jun 2023 — Feb 2026 · Spain · Hybrid
-            </p>
-
-            <ul
-              class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300"
-            >
-              <li>
-                Developed internal tools and web applications using Python,
-                FastAPI, Vue.js, Nuxt.js and TypeScript.
-              </li>
-              <li>
-                Built and maintained backend APIs and integrated them with
-                frontend applications and internal services.
-              </li>
-              <li>
-                Designed and deployed containerized applications using Docker
-                in Linux environments.
-              </li>
-              <li>
-                Worked with SQL databases for data management, reporting and
-                application functionality.
-              </li>
-            </ul>
-          </li>
-
-          <li class="ms-4 mt-8">
-            <div
-              class="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full bg-primary-600"
-            ></div>
-
-            <h3 class="text-lg font-semibold">Independent side projects</h3>
-            <p class="text-sm text-slate-500">Spain</p>
-
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              Web applications, automation tools, static-site generators,
-              dashboards and content-oriented products built outside my
-              professional work.
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      <section
-        id="technologies"
-        class="mx-auto max-w-6xl px-4 py-12 md:py-16"
-      >
-        <p
-          class="text-sm font-semibold uppercase tracking-[0.18em] text-primary-600"
-        >
-          Current stack
-        </p>
-        <h2 class="mt-1 text-2xl font-bold md:text-3xl">Technologies</h2>
-
-        <div class="mt-6 grid gap-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            class="rounded-2xl border border-primary-200 bg-white/80 p-5 dark:border-primary-700 dark:bg-slate-900/40"
-          >
-            <h3 class="font-semibold text-primary-700 dark:text-primary-400">
-              Backend
-            </h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300">
-              Python, FastAPI, Falcon, Pydantic, SQLAlchemy, REST APIs
-            </p>
-          </div>
-
-          <div
-            class="rounded-2xl border border-primary-200 bg-white/80 p-5 dark:border-primary-700 dark:bg-slate-900/40"
-          >
-            <h3 class="font-semibold text-primary-700 dark:text-primary-400">
-              Search & NLP
-            </h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300">
-              Elasticsearch, NLP processing, text summarization, indexing,
-              information retrieval
-            </p>
-          </div>
-
-          <div
-            class="rounded-2xl border border-primary-200 bg-white/80 p-5 dark:border-primary-700 dark:bg-slate-900/40"
-          >
-            <h3 class="font-semibold text-primary-700 dark:text-primary-400">
-              Data & Infrastructure
-            </h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300">
-              PostgreSQL, SQL, SQL Server, Docker, Linux, Git, CI/CD
-            </p>
-          </div>
-
-          <div
-            class="rounded-2xl border border-primary-200 bg-white/80 p-5 dark:border-primary-700 dark:bg-slate-900/40"
-          >
-            <h3 class="font-semibold text-primary-700 dark:text-primary-400">
-              Full-stack background
-            </h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300">
-              Vue.js, Nuxt.js, TypeScript, Vuetify
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <div
-          class="rounded-3xl border border-slate-200/70 bg-white/80 p-8 shadow-soft dark:border-slate-800 dark:bg-slate-900/40"
-        >
-          <div
-            class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
-          >
-            <div>
-              <p
-                class="text-sm font-semibold uppercase tracking-[0.18em] text-primary-600"
-              >
-                Contact
-              </p>
-              <h2 class="mt-1 text-2xl font-bold md:text-3xl">
-                Open to the right backend opportunity
-              </h2>
-              <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">
-                I'm currently employed and selectively open to strong remote backend
-                opportunities, particularly with international teams.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
-              <a
-                href="mailto:brianlatre@gmail.com"
-                class="rounded-xl bg-primary-600 px-4 py-2.5 font-semibold text-white shadow-soft"
-                >Email</a
-              >
-              <a
-                href="https://www.linkedin.com/in/brian-citoler-latre/"
-                target="_blank"
-                rel="noopener"
-                class="rounded-xl border border-slate-200/70 px-4 py-2.5 font-semibold hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-900"
-                >LinkedIn</a
-              >
-              <a
-                href="https://github.com/brianlatre"
-                target="_blank"
-                rel="noopener"
-                class="rounded-xl border border-slate-200/70 px-4 py-2.5 font-semibold hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-900"
-                >GitHub</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="border-t border-slate-200/50 dark:border-slate-800/80">
-      <div
-        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 dark:text-slate-400 md:flex-row"
-      >
-        <p>© <span id="year"></span> Brian Latre.</p>
-        <p>Built as a lightweight static portfolio on GitHub Pages.</p>
-      </div>
-    </footer>
-
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      (function () {
-        const btn = document.getElementById("themeToggle");
-        const iconSun = document.getElementById("icon-sun");
-        const iconMoon = document.getElementById("icon-moon");
-
-        function apply(theme) {
-          const isDark = theme === "dark";
-          document.documentElement.classList.toggle("dark", isDark);
-          document.documentElement.dataset.theme = theme;
-
-          try {
-            localStorage.setItem("theme", theme);
-          } catch (e) {}
-
-          iconSun.classList.toggle("hidden", isDark);
-          iconMoon.classList.toggle("hidden", !isDark);
-        }
-
-        apply(document.documentElement.dataset.theme || "light");
-
-        btn.addEventListener("click", function () {
-          const next = document.documentElement.classList.contains("dark")
-            ? "light"
-            : "dark";
-          apply(next);
-        });
-      })();
-    </script>
-  </body>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Latre — Backend Software Engineer</title>
+<meta name="description" content="Brian Latre, backend software engineer in Spain. Python, APIs, enterprise search, NLP, data pipelines and independent digital products.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Brian Latre — Backend Software Engineer">
+<meta property="og:description" content="From data to dependable software. Backend engineering, search systems and independent digital products.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brianlatre.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://brianlatre.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101313'/%3E%3Cpath d='M13 16h15q9 0 9 9 0 5-5 7 6 2 6 8 0 9-10 9H13zm7 7v7h7q3 0 3-4t-3-3zm0 14v5h8q3 0 3-3t-3-2zM42 16h7v26h8v7H42z' fill='%23c5fa77'/%3E%3C/svg%3E">
+<script>
+try { const stored=localStorage.getItem('theme'); if(stored==='light'||stored==='dark') document.documentElement.dataset.theme=stored; } catch(e) {}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#101413;--surface:#161c19;--surface2:#1d2520;--ink:#f2f3e9;--muted:#a9b5aa;--faint:#87978b;--line:#36453a;--accent:#c5fa77;--accent-ink:#17200f;--blue:#8ebeea;--amber:#e8c38b;--grid:rgba(179,210,180,.055);--shadow:0 20px 70px #0003;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f4eb;--surface:#fffef8;--surface2:#e8ede1;--ink:#1d2820;--muted:#46594c;--faint:#526759;--line:#bdcbbd;--accent:#39651e;--accent-ink:#fff;--blue:#245f91;--amber:#875917;--grid:rgba(49,83,56,.065);--shadow:0 20px 70px #243a1912}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+img,svg{max-width:100%}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.mono,.eyebrow,.section-no,.tag,.date,.label,.brand-mark{font-family:var(--mono)}
+.eyebrow,.label,.section-no{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint)}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:20px;height:1px;background:var(--accent)}
+.skip{position:absolute;left:16px;top:-100px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;z-index:100}
+.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:720;letter-spacing:-.04em;white-space:nowrap}
+.brand-mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:15px;letter-spacing:-.08em}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:.85rem;color:var(--muted)}
+.nav-links a:hover,.text-link:hover{color:var(--accent)}
+.theme{border:1px solid var(--line);border-radius:8px;background:var(--surface);width:38px;height:38px;display:grid;place-items:center;font-size:17px}
+.theme:hover{border-color:var(--accent)}
+.hero{padding:90px 0 65px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 20%,var(--grid),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.13fr .87fr;gap:58px;align-items:center;position:relative}
+h1{font-size:clamp(3.2rem,6.6vw,6.15rem);line-height:1.02;letter-spacing:-.075em;font-weight:730;margin:22px 0 26px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-copy{font-size:1.12rem;color:var(--muted);max-width:540px}
+.hero-copy strong{font-weight:620;color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;border:1px solid var(--line);padding:12px 19px;border-radius:7px;font-size:.9rem;font-weight:650;transition:background .18s,border-color .18s,transform .18s}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-secondary{background:var(--surface)}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.location{display:flex;gap:12px;align-items:center;color:var(--faint);font: .72rem/1.5 var(--mono);margin-top:24px;flex-wrap:wrap}
+.dot{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;flex:none}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.panel-head,.panel-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 17px;font: .68rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.panel-head{border-bottom:1px solid var(--line)}
+.panel-foot{border-top:1px solid var(--line);font-size:.63rem}
+.panel-head span:last-child{color:var(--accent)}
+.diagram{padding:27px 24px;position:relative;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.node{position:relative;border:1px solid var(--line);padding:13px 15px;border-radius:7px;background:var(--bg);display:flex;align-items:center;gap:12px;min-width:0}
+.node-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:5px;color:var(--accent);font-family:var(--mono);font-size:16px}
+.node b{font-size:.83rem;font-weight:650;display:block}
+.node small{font: .64rem/1.4 var(--mono);color:var(--faint);display:block;margin-top:3px;overflow-wrap:anywhere}
+.node-main{border-color:var(--accent);background:var(--surface2)}
+.node-main .node-icon{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.flowline{height:20px;width:1px;background:var(--line);margin:auto;position:relative}
+.flowline::after{content:"";position:absolute;bottom:0;left:-3px;width:7px;height:7px;border-right:1px solid var(--accent);border-bottom:1px solid var(--accent);transform:rotate(45deg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split .node{padding:11px 9px;gap:8px}
+.split .node-icon{width:27px;height:27px;font-size:13px}
+.split .node b{font-size:.75rem}
+.split-line{height:20px;position:relative;margin:0 25%;border-bottom:1px solid var(--line)}
+.split-line::before{content:"";position:absolute;height:20px;width:1px;background:var(--line);left:50%}
+.drop-line{height:15px;margin:0 25%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.output{border-color:var(--line)}
+.tech-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted)}
+.tech-strip .label{margin-right:auto}
+.tech-strip span:not(.label){font: .79rem var(--mono)}
+section.content{padding:74px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:1fr .65fr;gap:32px;align-items:end;margin-bottom:32px}
+.section-no{display:block;color:var(--accent);margin-bottom:10px}
+h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.055em;font-weight:710}
+.section-intro{font-size:.96rem;color:var(--muted);max-width:470px}
+.experience{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:240px 1fr;gap:38px;padding:30px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0;padding-bottom:0}
+.job-meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.date{font-size:.76rem;color:var(--faint)}
+.current{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font: .68rem var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.company{font-size:1.02rem;font-weight:640}
+.job h3{font-size:1.44rem;font-weight:680;letter-spacing:-.035em;margin-bottom:10px}
+.job p{color:var(--muted);max-width:690px}
+.job ul{list-style:none;padding:0;margin:15px 0 0;display:grid;gap:9px;color:var(--muted);font-size:.93rem}
+.job li{position:relative;padding-left:17px}
+.job li::before{content:"";width:5px;height:5px;border:1px solid var(--accent);position:absolute;left:0;top:.65em}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:19px}
+.tag{border:1px solid var(--line);border-radius:4px;padding:4px 8px;font-size:.67rem;color:var(--muted);line-height:1.4}
+.projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.project{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);transition:transform .2s,border-color .2s}
+.project:hover{transform:translateY(-3px);border-color:var(--faint)}
+.project-art{min-height:165px;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface2);color:var(--accent)}
+.project-art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px}
+.project-art svg{width:155px;height:112px;position:relative}
+.project-art.search{color:var(--blue)}
+.project-art.news{color:var(--amber)}
+.art-index{position:absolute;left:12px;top:10px;font: .62rem var(--mono);color:var(--faint)}
+.project-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.project-type{font: .65rem var(--mono);color:var(--faint);letter-spacing:.07em;text-transform:uppercase}
+.project h3{font-size:1.42rem;letter-spacing:-.04em;margin:8px 0 10px}
+.project p{font-size:.9rem;color:var(--muted)}
+.project .tags{margin-bottom:22px}
+.project-link{border-top:1px solid var(--line);padding-top:15px;margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:.87rem}
+.project-link:hover{color:var(--accent)}
+.project-note{margin-top:20px;color:var(--faint);font-size:.82rem}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stack-item{padding:25px;display:grid;grid-template-columns:35px 1fr;gap:12px;align-items:start}
+.stack-item:nth-child(odd){border-right:1px solid var(--line)}
+.stack-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.stack-index{font: .8rem var(--mono);color:var(--accent);margin-top:4px}
+.stack h3{font-size:1.04rem;letter-spacing:-.025em;margin-bottom:6px}
+.stack p{color:var(--muted);font-size:.91rem}
+.contact{padding:74px 0}
+.contact-box{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:clamp(25px,5vw,55px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;position:relative;overflow:hidden}
+.contact-box::before{content:"";position:absolute;top:0;left:0;width:85px;height:3px;background:var(--accent)}
+.contact h2{max-width:680px;margin-bottom:16px}
+.contact p{color:var(--muted);max-width:610px}
+.contact-links{display:flex;flex-direction:column;gap:9px;min-width:155px}
+.contact-links .btn{justify-content:space-between}
+footer{border-top:1px solid var(--line);padding:22px 0 26px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;align-items:center;font: .7rem var(--mono);color:var(--faint)}
+.footer-inner a:hover{color:var(--accent)}
+@media(max-width:900px){.hero-grid{gap:28px;grid-template-columns:1fr 1fr}.hero{padding-top:65px}.diagram{padding:20px 14px}.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:190px 1fr;gap:24px}.nav-links{gap:15px}}
+@media(max-width:680px){.wrap{width:calc(100% - 36px)}html{scroll-padding-top:8.5rem}.nav{min-height:auto;flex-wrap:wrap;gap:10px;padding-block:12px}.nav-links{order:3;flex-basis:100%;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:9px;font-size:.78rem}.hero{padding:45px 0 35px}.hero-grid,.section-head,.job,.contact-box{grid-template-columns:1fr;gap:24px}.hero-grid{gap:32px}.hero-copy{font-size:1rem}h1{font-size:clamp(3rem,12vw,4.6rem);margin-block:17px 20px}.panel{max-width:460px;width:100%}.tech-strip{gap:12px 18px}.tech-strip .label{flex-basis:100%}section.content,.contact{padding:49px 0}.section-head{gap:12px;margin-bottom:24px}.job{gap:12px;padding:23px 0}.job-meta{gap:4px}.projects-grid,.stack{grid-template-columns:1fr}.project-art{min-height:140px}.stack-item:nth-child(odd){border-right:0}.stack-item:not(:last-child){border-bottom:1px solid var(--line)}.contact-links{flex-direction:row;flex-wrap:wrap}.footer-inner{align-items:flex-start;flex-direction:column}.panel-foot{font-size:.59rem}}
+@media(max-width:350px){.split{grid-template-columns:1fr}.split-line,.drop-line{display:none}.split{margin-block:10px}.nav-links{flex-wrap:wrap}.node small{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap nav">
+<a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">B/L</span>Brian Latre</a>
+<nav class="nav-links" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#stack">Expertise</a><a href="#contact">Contact</a></nav>
+<button class="theme" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch color theme" hidden><span aria-hidden="true" id="theme-icon">☀</span></button>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Backend software engineer</p>
+<h1 id="hero-title">From data to <em>dependable</em> software.</h1>
+<p class="hero-copy">I'm Brian, a software engineer building production backends with <strong>Python</strong>. I work on APIs, enterprise search and NLP systems, and build independent digital products in my own time.</p>
+<div class="actions"><a class="btn btn-primary" href="#experience">Explore my work <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="https://github.com/brianlatre" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+<p class="location"><span class="dot" aria-hidden="true"></span> Based in Spain <span aria-hidden="true">/</span> Remote-focused</p>
+</div>
+<div class="panel" aria-label="Illustrative backend processing flow: inputs, Python services, data storage and search, then API consumers">
+<div class="panel-head"><span>Engineering focus</span><span>01 / System view</span></div>
+<div class="diagram" aria-hidden="true">
+<div class="node"><span class="node-icon">→</span><div><b>Inputs</b><small>Documents · structured data</small></div></div>
+<div class="flowline"></div>
+<div class="node node-main"><span class="node-icon">ƒ</span><div><b>Python services</b><small>Validate · transform · orchestrate</small></div></div>
+<div class="split-line"></div><div class="drop-line"></div>
+<div class="split"><div class="node"><span class="node-icon">▤</span><div><b>PostgreSQL</b><small>Data layer</small></div></div><div class="node"><span class="node-icon">⌕</span><div><b>Elasticsearch</b><small>Search layer</small></div></div></div>
+<div class="flowline"></div>
+<div class="node output"><span class="node-icon">↗</span><div><b>APIs &amp; consumers</b><small>Useful, structured results</small></div></div>
+</div>
+<div class="panel-foot"><span>Illustrative architecture</span><span>Python · Data · APIs</span></div>
+</div>
+</div>
+</section>
+<div class="wrap tech-strip" aria-label="Core technologies"><span class="label">Core toolkit</span><span>Python</span><span>FastAPI</span><span>Elasticsearch</span><span>PostgreSQL</span><span>Docker</span></div>
+<section class="content" id="experience" aria-labelledby="experience-title">
+<div class="wrap">
+<div class="section-head"><div><span class="section-no">01 / Career</span><h2 id="experience-title">Engineering in production.</h2></div><p class="section-intro">From internal business applications to enterprise search and language-processing services.</p></div>
+<div class="experience">
+<article class="job"><div class="job-meta"><span class="current"><span class="dot" aria-hidden="true"></span> Current role</span><span class="company">NTT DATA Europe &amp; Latam</span><span class="date">Feb 2026 — Present</span><span class="date">Spain</span></div><div>
+<h3>Software Engineer</h3><p>Developing and maintaining Python backend services for enterprise search and NLP systems.</p>
+<ul><li>Build document processing and enrichment workflows that transform information into structured, search-ready data.</li><li>Maintain data pipelines connecting PostgreSQL and Elasticsearch, including indexing and retrieval.</li><li>Develop search APIs and service integrations, and maintain existing production Python codebases.</li></ul>
+<div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Falcon</span><span class="tag">PostgreSQL</span><span class="tag">Elasticsearch</span><span class="tag">NLP</span></div>
+</div></article>
+<article class="job"><div class="job-meta"><span class="company">Alumbra Energía</span><span class="date">Jun 2023 — Feb 2026</span><span class="date">Spain</span></div><div>
+<h3>Software Developer</h3><p>Built internal tools and full-stack applications supporting business workflows.</p>
+<ul><li>Developed backend APIs and connected them to frontend applications and internal services.</li><li>Designed and deployed containerized applications in Linux environments.</li><li>Worked with SQL databases for data management, reporting and application functionality.</li></ul>
+<div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Vue / Nuxt</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">Docker</span></div>
+</div></article>
+</div></div>
+</section>
+<section class="content" id="projects" aria-labelledby="projects-title">
+<div class="wrap">
+<div class="section-head"><div><span class="section-no">02 / Independent products</span><h2 id="projects-title">Beyond the day job.</h2></div><p class="section-intro">Digital products I build and maintain independently, turning technical ideas into publicly accessible tools and websites.</p></div>
+<div class="projects-grid">
+<article class="project"><div class="project-art"><span class="art-index">01 / RULES</span><svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="14" y="34" width="72" height="42" rx="5"/><path d="M22 43h8m-8 8h8m-8 8h8m-8 8h8"/><rect x="36" y="43" width="30" height="24" rx="2"/><path d="M86 46h8m-8 8h8m-8 8h8m5-7h17"/><circle cx="133" cy="55" r="15"/><path d="m125 55 5 5 10-11" stroke-width="2.5"/><path d="M44 21h49m-49 68h49" opacity=".4"/></svg></div>
+<div class="project-body"><span class="project-type">Hardware · Decision logic</span><h3>CompatibleSSD</h3><p>A compatibility-focused website that translates structured hardware specifications and rule-based checks into practical SSD compatibility guidance.</p><div class="tags"><span class="tag">Structured data</span><span class="tag">Rule-based logic</span></div><a class="project-link" href="https://compatiblessd.com/" target="_blank" rel="noopener noreferrer">Visit live product <span aria-hidden="true">↗</span></a></div></article>
+<article class="project"><div class="project-art search"><span class="art-index">02 / KNOWLEDGE</span><svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="14" y="18" width="44" height="69" rx="4"/><path d="M23 30h25m-25 9h25m-25 9h16m-16 9h25m-25 9h12" opacity=".75"/><path d="M58 53h21m-5-5 5 5-5 5"/><rect x="84" y="32" width="61" height="46" rx="5"/><path d="M95 44h39m-39 9h30m-30 9h36"/><circle cx="112" cy="19" r="4"/><path d="M112 23v9m0 46v13" stroke-dasharray="3 3"/></svg></div>
+<div class="project-body"><span class="project-type">Automation · Knowledge</span><h3>HowToSettings</h3><p>A technical-guide platform that structures information from official help centers and uses AI-assisted workflows to prepare guides for a static Nuxt website.</p><div class="tags"><span class="tag">Content extraction</span><span class="tag">AI integration</span><span class="tag">Nuxt</span></div><a class="project-link" href="https://howtosettings.com/" target="_blank" rel="noopener noreferrer">Visit live product <span aria-hidden="true">↗</span></a></div></article>
+<article class="project"><div class="project-art news"><span class="art-index">03 / PUBLISHING</span><svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="27" y="17" width="83" height="76" rx="4"/><path d="M110 33h14v52q0 8-7 8h-7"/><path d="M38 31h61m-61 7h61"/><rect x="38" y="48" width="24" height="21" rx="2"/><path d="M70 49h28m-28 9h28m-28 9h20M38 78h60m-60 7h39"/><path d="M12 42a15 15 0 0 1 11 11m-11-18a22 22 0 0 1 17 17"/><circle cx="12" cy="53" r="2" fill="currentColor" stroke="none"/></svg></div>
+<div class="project-body"><span class="project-type">Media · Publishing workflows</span><h3>Unlive News</h3><p>A news publishing platform combining source ingestion, feeds and AI-assisted editorial workflows with web publishing and content organization.</p><div class="tags"><span class="tag">Automation</span><span class="tag">Feeds</span><span class="tag">AI integration</span></div><a class="project-link" href="https://unlivenews.com/" target="_blank" rel="noopener noreferrer">Visit live product <span aria-hidden="true">↗</span></a></div></article>
+</div>
+<p class="project-note">These are independently maintained products with public websites and private source code. The illustrations are conceptual, not product screenshots or internal architecture.</p>
+</div>
+</section>
+<section class="content" id="stack" aria-labelledby="stack-title">
+<div class="wrap">
+<div class="section-head"><div><span class="section-no">03 / Expertise</span><h2 id="stack-title">What I work with.</h2></div><p class="section-intro">My focus is backend engineering, supported by experience across data, infrastructure and frontend applications.</p></div>
+<div class="stack">
+<article class="stack-item"><span class="stack-index">01.</span><div><h3>Backend &amp; APIs</h3><p>Python, FastAPI, Falcon, Pydantic, SQLAlchemy, REST APIs and service integrations.</p></div></article>
+<article class="stack-item"><span class="stack-index">02.</span><div><h3>Search &amp; NLP</h3><p>Elasticsearch, information retrieval, indexing, text processing and summarization.</p></div></article>
+<article class="stack-item"><span class="stack-index">03.</span><div><h3>Data &amp; infrastructure</h3><p>PostgreSQL, SQL Server, data pipelines, Docker, Linux, Git and CI/CD.</p></div></article>
+<article class="stack-item"><span class="stack-index">04.</span><div><h3>Full-stack background</h3><p>Vue.js, Nuxt.js, TypeScript and Vuetify — experience connecting services to the people who use them.</p></div></article>
+</div>
+</div></section>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+<div class="wrap contact-box"><div><span class="section-no">04 / Contact</span><h2 id="contact-title">Let's build something useful.</h2><p>I'm currently employed and selectively open to strong remote backend opportunities, particularly with international engineering teams.</p></div><div class="contact-links"><a class="btn btn-primary" href="mailto:brianlatre@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://www.linkedin.com/in/brian-citoler-latre/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://github.com/brianlatre" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Brian Latre</span><span>Built on the web. Hosted on GitHub Pages.</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(function(){
+const root=document.documentElement;
+const toggle=document.getElementById('theme-toggle');
+const icon=document.getElementById('theme-icon');
+function apply(theme){
+root.dataset.theme=theme;
+const dark=theme==='dark';
+icon.textContent=dark?'☀':'☾';
+toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+try{localStorage.setItem('theme',theme)}catch(e){}
+}
+apply(root.dataset.theme==='light'?'light':'dark');
+toggle.hidden=false;
+toggle.addEventListener('click',()=>apply(root.dataset.theme==='dark'?'light':'dark'));
+document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
 </html>
