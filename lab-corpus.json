@@ -1,0 +1,225 @@
+{
+  "description": "Original synthetic educational corpus; relevance labels are author-defined and intended for demonstration, not an external benchmark.",
+  "documents": [
+    {
+      "id": 0,
+      "key": "api-idempotency",
+      "title": "Idempotent HTTP operations",
+      "category": "API",
+      "text": "An idempotency key lets a service recognize repeated requests and avoid performing the same side effect twice. Store the key with the result atomically and return the saved response when a client retries."
+    },
+    {
+      "id": 1,
+      "key": "api-validation",
+      "title": "Request validation",
+      "category": "API",
+      "text": "Validate incoming payloads against a schema at the application boundary. Reject malformed fields with structured error responses before invoking business logic."
+    },
+    {
+      "id": 2,
+      "key": "api-pagination",
+      "title": "Cursor pagination",
+      "category": "API",
+      "text": "A stable cursor based on an ordered unique key allows clients to retrieve successive pages without large offset scans. Use deterministic ordering to avoid skipped or duplicated records."
+    },
+    {
+      "id": 3,
+      "key": "api-rate-limit",
+      "title": "Rate limiting",
+      "category": "API",
+      "text": "A token bucket controls request throughput and permits bounded bursts. Return HTTP 429 when the caller exceeds the allowed budget and provide retry guidance."
+    },
+    {
+      "id": 4,
+      "key": "db-index",
+      "title": "Relational database indexes",
+      "category": "Data",
+      "text": "A B-tree index on frequently filtered or sorted columns can reduce scanned rows. Inspect an execution plan before adding an index because indexes also increase storage and write costs."
+    },
+    {
+      "id": 5,
+      "key": "db-transaction",
+      "title": "Database transactions",
+      "category": "Data",
+      "text": "Transactions group writes into an atomic unit. Commit all changes together or roll them back if a step fails; isolation controls what concurrent operations can observe."
+    },
+    {
+      "id": 6,
+      "key": "db-pool",
+      "title": "Connection pooling",
+      "category": "Data",
+      "text": "Reuse a bounded pool of database connections rather than opening a new connection for every request. Set acquisition timeouts and release resources even on exceptions."
+    },
+    {
+      "id": 7,
+      "key": "db-migration",
+      "title": "Schema migrations",
+      "category": "Data",
+      "text": "Expand and contract migrations allow old and new application versions to coexist. Add compatible columns first, backfill, switch readers and remove obsolete fields after rollout."
+    },
+    {
+      "id": 8,
+      "key": "search-bm25",
+      "title": "Lexical retrieval with BM25",
+      "category": "Search",
+      "text": "BM25 ranks documents using term frequency, inverse document frequency and document length normalization. It is effective for exact identifiers and rare technical terms."
+    },
+    {
+      "id": 9,
+      "key": "search-vector",
+      "title": "Dense vector retrieval",
+      "category": "Search",
+      "text": "A sentence encoder maps text into dense embeddings. Compare normalized vectors using cosine similarity to retrieve passages that express similar meanings even when vocabulary differs."
+    },
+    {
+      "id": 10,
+      "key": "search-rrf",
+      "title": "Reciprocal rank fusion",
+      "category": "Search",
+      "text": "Combine independent ranked lists using reciprocal rank positions. RRF avoids directly combining incomparable lexical and vector scores and rewards documents ranked highly by multiple methods."
+    },
+    {
+      "id": 11,
+      "key": "search-eval",
+      "title": "Retrieval evaluation",
+      "category": "Search",
+      "text": "Use a set of held-out queries with relevance judgments to measure precision at k, mean reciprocal rank and normalized discounted cumulative gain. Do not equate retrieval scores with correctness."
+    },
+    {
+      "id": 12,
+      "key": "nlp-chunk",
+      "title": "Document chunking",
+      "category": "NLP",
+      "text": "Split long documents into coherent passages before indexing. Respect paragraph boundaries and include limited overlap so important context is not lost between adjacent segments."
+    },
+    {
+      "id": 13,
+      "key": "nlp-normalize",
+      "title": "Text normalization",
+      "category": "NLP",
+      "text": "Normalize Unicode and whitespace while preserving meaningful punctuation and domain identifiers. Keep original text available for display and traceability."
+    },
+    {
+      "id": 14,
+      "key": "nlp-pca",
+      "title": "Principal component analysis",
+      "category": "NLP",
+      "text": "PCA projects centered high-dimensional vectors onto directions of maximum variance. A two-dimensional plot is exploratory and does not preserve every original distance."
+    },
+    {
+      "id": 15,
+      "key": "infra-container",
+      "title": "Container deployment",
+      "category": "Infrastructure",
+      "text": "Package application code and dependencies into an immutable image. Inject configuration at runtime, run without unnecessary privileges and expose health checks."
+    },
+    {
+      "id": 16,
+      "key": "infra-health",
+      "title": "Readiness and liveness probes",
+      "category": "Infrastructure",
+      "text": "Readiness indicates whether a service should receive traffic, whereas liveness indicates whether a process should be restarted. Keep probes inexpensive and distinguish transient dependency failures."
+    },
+    {
+      "id": 17,
+      "key": "infra-logs",
+      "title": "Structured observability",
+      "category": "Infrastructure",
+      "text": "Emit structured logs with correlation identifiers and collect latency distributions and error rates. Use trace context to investigate a request across service boundaries."
+    },
+    {
+      "id": 18,
+      "key": "infra-ci",
+      "title": "Continuous integration",
+      "category": "Infrastructure",
+      "text": "Run unit tests, static checks and dependency checks on changes before publishing artifacts. Reproduce the build from a pinned environment and retain test results."
+    },
+    {
+      "id": 19,
+      "key": "queue-retry",
+      "title": "Retrying asynchronous messages",
+      "category": "Messaging",
+      "text": "Transient processing failures can be retried with exponential backoff and jitter. Limit retry attempts and send repeatedly failing messages to a dead-letter queue for inspection."
+    },
+    {
+      "id": 20,
+      "key": "queue-dedupe",
+      "title": "Duplicate message delivery",
+      "category": "Messaging",
+      "text": "At-least-once delivery can deliver the same event more than once. Consumers should persist processed event identifiers or use atomic idempotent writes so replay does not repeat effects."
+    },
+    {
+      "id": 21,
+      "key": "queue-outbox",
+      "title": "Transactional outbox",
+      "category": "Messaging",
+      "text": "Record outgoing events in the same database transaction as business state changes. A separate publisher delivers the persisted events, avoiding a gap between committing state and sending a message."
+    },
+    {
+      "id": 22,
+      "key": "python-async",
+      "title": "Asynchronous Python I/O",
+      "category": "Python",
+      "text": "Use async and await for concurrent network operations without blocking the event loop. Move CPU-heavy work or blocking libraries away from the loop and apply timeouts."
+    },
+    {
+      "id": 23,
+      "key": "python-tests",
+      "title": "Python service testing",
+      "category": "Python",
+      "text": "Isolate business logic in unit tests and use integration tests for database and API boundaries. Parameterize edge cases and verify failure paths as well as successful responses."
+    }
+  ],
+  "queries": [
+    {
+      "query": "prevent charging a customer twice when a request is retried",
+      "relevant": [
+        "api-idempotency",
+        "queue-dedupe"
+      ]
+    },
+    {
+      "query": "find passages with similar meaning even if the words are different",
+      "relevant": [
+        "search-vector"
+      ]
+    },
+    {
+      "query": "make a slow filtered SQL query scan fewer rows",
+      "relevant": [
+        "db-index"
+      ]
+    },
+    {
+      "query": "combine keyword and embedding rankings without mixing their scores",
+      "relevant": [
+        "search-rrf"
+      ]
+    },
+    {
+      "query": "split very long documents without losing context at the boundaries",
+      "relevant": [
+        "nlp-chunk"
+      ]
+    },
+    {
+      "query": "how to handle a message that repeatedly fails processing",
+      "relevant": [
+        "queue-retry"
+      ]
+    },
+    {
+      "query": "verify a service can accept incoming traffic before sending requests",
+      "relevant": [
+        "infra-health"
+      ]
+    },
+    {
+      "query": "keep state changes and event publishing consistent",
+      "relevant": [
+        "queue-outbox",
+        "db-transaction"
+      ]
+    }
+  ]
+}
