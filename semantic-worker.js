@@ -19,10 +19,16 @@ function init(){
 }
 self.onmessage=async({data:m})=>{try{
  await init();
- if(m.type!=='query')return;
+ if(m.type!=='query'&&m.type!=='lab')return;
  const start=performance.now(),t=await extractor(m.query,options),v=t.tolist()[0];
  if(v.length!==384)throw Error('Invalid embedding');
  const scores=index.map((rows,i)=>({i,score:Math.max(...rows.map(r=>dot(v,r)))})).sort((a,b)=>b.score-a.score);
+ if(m.type==='lab'){
+ const records=kb.map((entry,i)=>({id:i,title:entry[3],text:entry[1],href:entry[2],prompt:entry[0]}));
+ // Each plotted document uses its answer embedding; ranking uses the best of prompt and answer embeddings.
+ postMessage({type:'lab-result',id:m.id,records,scores,queryVector:v,vectors:index.map(rows=>rows[1]),ms:Math.round(performance.now()-start)});
+ return;
+ }
  const first=scores[0],second=scores[1],ok=first.score>=.43&&(first.score>=.64||first.score-second.score>=.035);
  postMessage({type:'answer',id:m.id,match:ok?kb[first.i].slice(1):null,score:first.score,ms:Math.round(performance.now()-start)});
  }catch(e){postMessage({type:'error',id:m.id,message:String(e?.message||e)})}};
