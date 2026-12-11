@@ -64,8 +64,8 @@ class PortfolioTests(unittest.TestCase):
 
     def test_frontend_separation(self):
         page = Page(ROOT / "index.html")
-        self.assertIn("assets/js/assistant.js", page.scripts)
-        self.assertIn("assets/css/responsive.css", page.styles)
+        self.assertIn("assets/js/assistant.js", [urlsplit(src).path for src in page.scripts])
+        self.assertIn("assets/css/responsive.css", [urlsplit(src).path for src in page.styles])
         self.assertIn("mcp-title", page.ids)
 
     def test_cv_present(self):
