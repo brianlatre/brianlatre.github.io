@@ -1,0 +1,28 @@
+name: Portfolio quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python unit tests
+        run: python -m unittest -v retrieval_reference
+      - name: Run lexical evaluation
+        run: python retrieval_reference.py
+      - name: JavaScript syntax
+        run: |
+          node --check semantic-worker.js
+          node --check engineering-lab.js
+      - name: Portfolio integrity
+        run: python -m unittest -v test_portfolio
