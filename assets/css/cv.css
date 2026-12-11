@@ -124,3 +124,5 @@ h1,h2,h3,p,dl,dd{margin:0}
   .product-list h3 a{color:#20394b}
   h2,h3{break-after:avoid}
 }
+
+.cv-downloads{display:flex;gap:8px;flex-wrap:wrap}.cv-secondary{background:#102b3b;border:1px solid #477c92;color:#d4f5ff;clip-path:none}.cv-secondary:hover{background:#183c50}.cv-downloads a{white-space:nowrap}@media(max-width:720px){.toolbar-actions{flex-wrap:wrap}.cv-downloads{gap:6px}.cv-downloads a{font-size:.77rem;padding:9px 10px}.cv-toolbar{align-items:flex-start}}@media print{.cv-downloads{display:none}}

@@ -73,8 +73,11 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("Python", source)
         page = Page(ROOT / "cv.html")
         self.assertIn("download-cv", page.ids)
-        self.assertIn("assets/documents/Brian-Latre-CV.pdf", page.links)
-        self.assertTrue((ROOT / "assets/documents/Brian-Latre-CV.pdf").read_bytes().startswith(b"%PDF-"))
+        self.assertIn("download-cv-es", page.ids)
+        for lang in ("EN", "ES"):
+            path = f"assets/documents/Brian-Latre-CV-{lang}.pdf"
+            self.assertIn(path, page.links)
+            self.assertTrue((ROOT / path).read_bytes().startswith(b"%PDF-"))
         self.assertIn("assets/css/cv.css", [urlsplit(src).path for src in page.styles])
         css = (ROOT / "assets/css/cv.css").read_text(encoding="utf-8")
         self.assertIn("@media print", css)

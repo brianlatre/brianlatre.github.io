@@ -1,0 +1,107 @@
+%PDF-1.4
+% ASCII document
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4508 >>
+stream
+BT /F2 31 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 793 Tm (Brian Latre) Tj ET
+BT /F2 14 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 769 Tm (Backend Software Engineer) Tj ET
+BT /F1 9.8 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 752 Tm (Python | Enterprise search | Natural Language Processing \(NLP\) | MCP) Tj ET
+BT /F1 9.5 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 733 Tm (Spain |) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 90 733 Tm (brianlatre@gmail.com) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 198 733 Tm (brianlatre.github.io) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 719 Tm (linkedin.com/in/brian-citoler-latre) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 196 719 Tm (github.com/brianlatre) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 695 Tm (Professional Summary) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 690 m 553 690 l S
+BT /F1 10.4 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 675 Tm (Backend software engineer with professional experience since June 2023 in Python development, enterprise) Tj ET
+BT /F1 10.4 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 660.5 Tm (search, document processing and API integration. Experience developing Model Context Protocol \(MCP\)) Tj ET
+BT /F1 10.4 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 646 Tm (implementations in both professional and independent contexts.) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 620.5 Tm (Work Experience) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 615.5 m 553 615.5 l S
+BT /F2 11.2 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 600.5 Tm (Software Engineer | NTT DATA Europe & Latam) Tj ET
+BT /F1 9.7 Tf 0.275 0.337 0.384 rg 1 0 0 1 42 586.5 Tm (February 2026 - Present | Spain) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 570.5 Tm (\225 Develop and maintain Python backend services for enterprise search and NLP.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 555.5 Tm (\225 Transform documents into structured data for indexing and retrieval.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 540.5 Tm (\225 Maintain PostgreSQL and Elasticsearch pipelines for indexing and retrieval.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 525.5 Tm (\225 Develop search APIs and service integrations.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 510.5 Tm (\225 Developed a Model Context Protocol \(MCP\) implementation in a professional context.) Tj ET
+BT /F2 11.2 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 485.5 Tm (Software Developer | Alumbra Energ\355a) Tj ET
+BT /F1 9.7 Tf 0.275 0.337 0.384 rg 1 0 0 1 42 471.5 Tm (June 2023 - February 2026 | Spain) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 455.5 Tm (\225 Built internal tools and full-stack applications supporting business workflows.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 440.5 Tm (\225 Developed APIs and integrated frontend applications and internal services.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 425.5 Tm (\225 Designed and deployed containerized applications in Linux environments.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 410.5 Tm (\225 Worked with SQL databases for reporting and application functionality.) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 385.5 Tm (Technical Skills) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 380.5 m 553 380.5 l S
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 365.5 Tm (Backend and APIs: Python, FastAPI, Falcon, Pydantic, SQLAlchemy, REST APIs) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 350.5 Tm (Search and AI integration: Elasticsearch, NLP, Model Context Protocol \(MCP\)) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 335.5 Tm (Data and infrastructure: PostgreSQL, SQL Server, Docker, Linux, Git, CI/CD) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 320.5 Tm (Frontend: Vue, Nuxt, TypeScript, Vuetify) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 293.5 Tm (Independent Projects) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 288.5 m 553 288.5 l S
+BT /F1 10 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 273.5 Tm (CompatibleSSD \(compatiblessd.com\)) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.21 rg 1 0 0 1 220 273.5 Tm (SSD compatibility guidance.) Tj ET
+BT /F1 10 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 258.5 Tm (HowToSettings \(howtosettings.com\)) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.21 rg 1 0 0 1 220 258.5 Tm (Practical technical guides.) Tj ET
+BT /F1 10 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 243.5 Tm (Unlive News \(unlivenews.com\)) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.21 rg 1 0 0 1 220 243.5 Tm (Source ingestion and publishing workflows.) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 226.5 Tm (Developed a separate MCP implementation for my own websites.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [90 731 185 742.6] /Border [0 0 0] /A << /S /URI /URI (mailto:brianlatre@gmail.com) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [198 731 282 742.6] /Border [0 0 0] /A << /S /URI /URI (https://brianlatre.github.io/) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 717 182 728.6] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/brian-citoler-latre/) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [196 717 289 728.6] /Border [0 0 0] /A << /S /URI /URI (https://github.com/brianlatre) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 271.5 212 283.5] /Border [0 0 0] /A << /S /URI /URI (https://compatiblessd.com/) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 256.5 212 268.5] /Border [0 0 0] /A << /S /URI /URI (https://howtosettings.com/) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 241.5 212 253.5] /Border [0 0 0] /A << /S /URI /URI (https://unlivenews.com/) >> >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000026 00000 n 
+0000000075 00000 n 
+0000000132 00000 n 
+0000000331 00000 n 
+0000000428 00000 n 
+0000000530 00000 n 
+0000005089 00000 n 
+0000005231 00000 n 
+0000005376 00000 n 
+0000005539 00000 n 
+0000005685 00000 n 
+0000005829 00000 n 
+0000005973 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+6114
+%%EOF

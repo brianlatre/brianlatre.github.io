@@ -5,7 +5,7 @@ A static, English-language professional portfolio and interactive information re
 **Live site:** https://brianlatre.github.io/  
 **Engineering Lab:** https://brianlatre.github.io/#lab  
 **CV:** https://brianlatre.github.io/cv.html  
-**PDF download:** https://brianlatre.github.io/assets/documents/Brian-Latre-CV.pdf
+**CV downloads:** [English](https://brianlatre.github.io/assets/documents/Brian-Latre-CV-EN.pdf) · [Español](https://brianlatre.github.io/assets/documents/Brian-Latre-CV-ES.pdf)
 
 ## Project structure
 
@@ -23,8 +23,8 @@ A static, English-language professional portfolio and interactive information re
 - `test_portfolio.py`: offline corpus and site integrity checks.
 - `cv.html`: professional CV with a dark portfolio-matched screen view and dedicated single-column A4 print layout.
 - `assets/css/cv.css`: CV screen, mobile and print styles.
-- `assets/documents/Brian-Latre-CV.pdf`: independently typeset A4 CV, downloadable without JavaScript.
-- `scripts/build_cv.py`: reproducible PDF generator (requires ReportLab). Update both CV formats when career information changes.
+- `assets/documents/Brian-Latre-CV-EN.pdf` and `Brian-Latre-CV-ES.pdf`: single-column, text-first bilingual PDFs; legacy PDF path remains English.
+- `scripts/cv-content.json`, `scripts/cv_pdf.mjs`, `scripts/build_cv.mjs`: bilingual CV data and dependency-free PDF generation. Run `node scripts/build_cv.mjs` after editing the data. Update the web profile when career information changes. The older `build_cv.py` is retained as a legacy generator.
 
 ## Run locally
 

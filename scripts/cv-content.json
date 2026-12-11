@@ -1,0 +1,128 @@
+{
+  "en": {
+    "title": "Backend Software Engineer",
+    "focus": "Python | Enterprise search | Natural Language Processing (NLP) | MCP",
+    "country": "Spain",
+    "sections": [
+      "Professional Summary",
+      "Work Experience",
+      "Technical Skills",
+      "Independent Projects"
+    ],
+    "summary": [
+      "Backend software engineer with professional experience since June 2023 in Python development, enterprise",
+      "search, document processing and API integration. Experience developing Model Context Protocol (MCP)",
+      "implementations in both professional and independent contexts."
+    ],
+    "jobs": [
+      {
+        "heading": "Software Engineer | NTT DATA Europe & Latam",
+        "dates": "February 2026 - Present | Spain",
+        "bullets": [
+          "Develop and maintain Python backend services for enterprise search and NLP.",
+          "Transform documents into structured data for indexing and retrieval.",
+          "Maintain PostgreSQL and Elasticsearch pipelines for indexing and retrieval.",
+          "Develop search APIs and service integrations.",
+          "Developed a Model Context Protocol (MCP) implementation in a professional context."
+        ]
+      },
+      {
+        "heading": "Software Developer | Alumbra Energía",
+        "dates": "June 2023 - February 2026 | Spain",
+        "bullets": [
+          "Built internal tools and full-stack applications supporting business workflows.",
+          "Developed APIs and integrated frontend applications and internal services.",
+          "Designed and deployed containerized applications in Linux environments.",
+          "Worked with SQL databases for reporting and application functionality."
+        ]
+      }
+    ],
+    "skills": [
+      "Backend and APIs: Python, FastAPI, Falcon, Pydantic, SQLAlchemy, REST APIs",
+      "Search and AI integration: Elasticsearch, NLP, Model Context Protocol (MCP)",
+      "Data and infrastructure: PostgreSQL, SQL Server, Docker, Linux, Git, CI/CD",
+      "Frontend: Vue, Nuxt, TypeScript, Vuetify"
+    ],
+    "projects": [
+      [
+        "CompatibleSSD (compatiblessd.com)",
+        "https://compatiblessd.com/",
+        "SSD compatibility guidance."
+      ],
+      [
+        "HowToSettings (howtosettings.com)",
+        "https://howtosettings.com/",
+        "Practical technical guides."
+      ],
+      [
+        "Unlive News (unlivenews.com)",
+        "https://unlivenews.com/",
+        "Source ingestion and publishing workflows."
+      ]
+    ],
+    "mcp": "Developed a separate MCP implementation for my own websites."
+  },
+  "es": {
+    "title": "Ingeniero de software backend",
+    "focus": "Python | Búsqueda empresarial | Procesamiento del lenguaje natural (NLP) | MCP",
+    "country": "España",
+    "sections": [
+      "Perfil profesional",
+      "Experiencia profesional",
+      "Competencias técnicas",
+      "Proyectos propios"
+    ],
+    "summary": [
+      "Ingeniero de software backend con experiencia profesional desde junio de 2023 en desarrollo con Python,",
+      "búsqueda empresarial, procesamiento documental e integración de APIs. Experiencia en el desarrollo de",
+      "implementaciones de Model Context Protocol (MCP) en entornos profesionales y proyectos propios."
+    ],
+    "jobs": [
+      {
+        "heading": "Software Engineer | NTT DATA Europe & Latam",
+        "dates": "Febrero 2026 - Actualidad | España",
+        "bullets": [
+          "Desarrollo y mantenimiento de servicios backend en Python para búsqueda empresarial y NLP.",
+          "Transformación de documentos en datos estructurados para indexación y recuperación.",
+          "Mantenimiento de flujos de indexación y recuperación con PostgreSQL y Elasticsearch.",
+          "Desarrollo de APIs de búsqueda e integraciones entre servicios.",
+          "Desarrollo de una implementación de Model Context Protocol (MCP) en el ámbito profesional."
+        ]
+      },
+      {
+        "heading": "Software Developer | Alumbra Energía",
+        "dates": "Junio 2023 - Febrero 2026 | España",
+        "bullets": [
+          "Desarrollo de herramientas internas y aplicaciones full-stack para procesos de negocio.",
+          "Desarrollo de APIs e integración con aplicaciones frontend y servicios internos.",
+          "Diseño y despliegue de aplicaciones en contenedores en entornos Linux.",
+          "Trabajo con bases de datos SQL para informes y funcionalidades de aplicaciones."
+        ]
+      }
+    ],
+    "skills": [
+      "Backend y APIs: Python, FastAPI, Falcon, Pydantic, SQLAlchemy, APIs REST",
+      "Búsqueda e integración IA: Elasticsearch, NLP, Model Context Protocol (MCP)",
+      "Datos e infraestructura: PostgreSQL, SQL Server, Docker, Linux, Git, CI/CD",
+      "Frontend: Vue, Nuxt, TypeScript, Vuetify"
+    ],
+    "projects": [
+      [
+        "CompatibleSSD (compatiblessd.com)",
+        "https://compatiblessd.com/",
+        "Guías de compatibilidad de SSD."
+      ],
+      [
+        "HowToSettings (howtosettings.com)",
+        "https://howtosettings.com/",
+        "Guías técnicas prácticas."
+      ],
+      [
+        "Unlive News (unlivenews.com)",
+        "https://unlivenews.com/",
+        "Ingesta de fuentes y flujos de publicación."
+      ]
+    ],
+    "mcp": "Desarrollo de una implementación MCP independiente para mis propias webs."
+  }
+}

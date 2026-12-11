@@ -1,130 +1,107 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+% ASCII document
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R] >>
 endobj
 4 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (mailto:brianlatre@gmail.com)
->> /Border [ 0 0 0 ] /Rect [ 81 708.8898 172.5466 720.2898 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://www.linkedin.com/in/brian-citoler-latre/)
->> /Border [ 0 0 0 ] /Rect [ 186.5466 708.8898 222.0786 720.2898 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/brianlatre)
->> /Border [ 0 0 0 ] /Rect [ 236.0786 708.8898 265.3314 720.2898 ] /Subtype /Link /Type /Annot
->>
+<< /Length 4508 >>
+stream
+BT /F2 31 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 793 Tm (Brian Latre) Tj ET
+BT /F2 14 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 769 Tm (Backend Software Engineer) Tj ET
+BT /F1 9.8 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 752 Tm (Python | Enterprise search | Natural Language Processing \(NLP\) | MCP) Tj ET
+BT /F1 9.5 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 733 Tm (Spain |) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 90 733 Tm (brianlatre@gmail.com) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 198 733 Tm (brianlatre.github.io) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 719 Tm (linkedin.com/in/brian-citoler-latre) Tj ET
+BT /F1 9.6 Tf 0.125 0.337 0.431 rg 1 0 0 1 196 719 Tm (github.com/brianlatre) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 695 Tm (Professional Summary) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 690 m 553 690 l S
+BT /F1 10.4 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 675 Tm (Backend software engineer with professional experience since June 2023 in Python development, enterprise) Tj ET
+BT /F1 10.4 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 660.5 Tm (search, document processing and API integration. Experience developing Model Context Protocol \(MCP\)) Tj ET
+BT /F1 10.4 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 646 Tm (implementations in both professional and independent contexts.) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 620.5 Tm (Work Experience) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 615.5 m 553 615.5 l S
+BT /F2 11.2 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 600.5 Tm (Software Engineer | NTT DATA Europe & Latam) Tj ET
+BT /F1 9.7 Tf 0.275 0.337 0.384 rg 1 0 0 1 42 586.5 Tm (February 2026 - Present | Spain) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 570.5 Tm (\225 Develop and maintain Python backend services for enterprise search and NLP.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 555.5 Tm (\225 Transform documents into structured data for indexing and retrieval.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 540.5 Tm (\225 Maintain PostgreSQL and Elasticsearch pipelines for indexing and retrieval.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 525.5 Tm (\225 Develop search APIs and service integrations.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 510.5 Tm (\225 Developed a Model Context Protocol \(MCP\) implementation in a professional context.) Tj ET
+BT /F2 11.2 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 485.5 Tm (Software Developer | Alumbra Energ\355a) Tj ET
+BT /F1 9.7 Tf 0.275 0.337 0.384 rg 1 0 0 1 42 471.5 Tm (June 2023 - February 2026 | Spain) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 455.5 Tm (\225 Built internal tools and full-stack applications supporting business workflows.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 440.5 Tm (\225 Developed APIs and integrated frontend applications and internal services.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 425.5 Tm (\225 Designed and deployed containerized applications in Linux environments.) Tj ET
+BT /F1 10.3 Tf 0.11 0.16 0.21 rg 1 0 0 1 45 410.5 Tm (\225 Worked with SQL databases for reporting and application functionality.) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 385.5 Tm (Technical Skills) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 380.5 m 553 380.5 l S
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 365.5 Tm (Backend and APIs: Python, FastAPI, Falcon, Pydantic, SQLAlchemy, REST APIs) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 350.5 Tm (Search and AI integration: Elasticsearch, NLP, Model Context Protocol \(MCP\)) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 335.5 Tm (Data and infrastructure: PostgreSQL, SQL Server, Docker, Linux, Git, CI/CD) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 320.5 Tm (Frontend: Vue, Nuxt, TypeScript, Vuetify) Tj ET
+BT /F2 11.7 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 293.5 Tm (Independent Projects) Tj ET
+0.78 0.83 0.86 RG 0.6 w 42 288.5 m 553 288.5 l S
+BT /F1 10 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 273.5 Tm (CompatibleSSD \(compatiblessd.com\)) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.21 rg 1 0 0 1 220 273.5 Tm (SSD compatibility guidance.) Tj ET
+BT /F1 10 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 258.5 Tm (HowToSettings \(howtosettings.com\)) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.21 rg 1 0 0 1 220 258.5 Tm (Practical technical guides.) Tj ET
+BT /F1 10 Tf 0.125 0.337 0.431 rg 1 0 0 1 42 243.5 Tm (Unlive News \(unlivenews.com\)) Tj ET
+BT /F1 10 Tf 0.11 0.16 0.21 rg 1 0 0 1 220 243.5 Tm (Source ingestion and publishing workflows.) Tj ET
+BT /F1 10.1 Tf 0.11 0.16 0.21 rg 1 0 0 1 42 226.5 Tm (Developed a separate MCP implementation for my own websites.) Tj ET
+endstream
 endobj
 7 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://brianlatre.github.io/)
->> /Border [ 0 0 0 ] /Rect [ 279.3314 708.8898 356.6558 720.2898 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Annot /Subtype /Link /Rect [90 731 185 742.6] /Border [0 0 0] /A << /S /URI /URI (mailto:brianlatre@gmail.com) >> >>
 endobj
 8 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://compatiblessd.com/)
->> /Border [ 0 0 0 ] /Rect [ 44 172.0898 118.6865 184.5898 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Annot /Subtype /Link /Rect [198 731 282 742.6] /Border [0 0 0] /A << /S /URI /URI (https://brianlatre.github.io/) >> >>
 endobj
 9 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://howtosettings.com/)
->> /Border [ 0 0 0 ] /Rect [ 44 154.0898 115.19 166.5898 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Annot /Subtype /Link /Rect [42 717 182 728.6] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/brian-citoler-latre/) >> >>
 endobj
 10 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://unlivenews.com/)
->> /Border [ 0 0 0 ] /Rect [ 44 136.0898 102.338 148.5898 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Annot /Subtype /Link /Rect [196 717 289 728.6] /Border [0 0 0] /A << /S /URI /URI (https://github.com/brianlatre) >> >>
 endobj
 11 0 obj
-<<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R ] /Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
->>
+<< /Type /Annot /Subtype /Link /Rect [42 271.5 212 283.5] /Border [0 0 0] /A << /S /URI /URI (https://compatiblessd.com/) >> >>
 endobj
 12 0 obj
-<<
-/PageMode /UseNone /Pages 14 0 R /Type /Catalog
->>
+<< /Type /Annot /Subtype /Link /Rect [42 256.5 212 268.5] /Border [0 0 0] /A << /S /URI /URI (https://howtosettings.com/) >> >>
 endobj
 13 0 obj
-<<
-/Author (Brian Latre) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (Brian Latre | Backend Software Engineer) /Trapped /False
->>
-endobj
-14 0 obj
-<<
-/Count 1 /Kids [ 11 0 R ] /Type /Pages
->>
-endobj
-15 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1906
->>
-stream
-Gau0EgQL8M&:L1SkbhCC+qCo+I9QbH_M06#f\&pJ]GMk1D2dS>m:"Z$O5H7?^`LQ$JuPa/U4PRWV!`;-%"U&1OlA*#!IXCqr@J&EK>.CqBEn6A)#?0pfBj4&!fbp"@2$ur]5'G;aQ6,)L&hc-RcCmf:^\[B#)frL74]Hm&W8^C=AG3oTFoAPF;m&BVl&m^=SNV/AV<?dgF@jP.sV"YnfW[,O@f-Mr4g'tX(#'G`%:J%c:0M\)F>!aA+:O$Z,kJsEYueh*]#-Mio0lY[1Z?gX<6oX$VY=%0rLN-;8`J'!RWYL'?O/W.19\]=KG9;e)L2+5<V]X<I9U+&5D%Zf3O$e7VELBk[HUJcF1qABcr1:)I='GppBfDd<%o8r_+>=UsACpjXT2N(5c+ME5]"<e$,o#ka9EJfR20q0:c9Mf61I#IH9(ZI+BX'm:qjuj*R8o/U@&WcSR7hT\g-*s7(iZ\nk<gEQ`SW0MP6a2Qcp]"Q$;R/uW^312HQ2s5eFfH)!$VhAEo/GB^at^Zmg@AT_aJM(OW]]9EnOS$V?!k.G!SjbuVnMN"O3T;r#/FUqIph5UIU;ukLZl&\H@?tmbP*(7T6'.,_t6Yoo.*e2FE#'s@K^gj<h4([u>LFhh#Uhtl/;3[^!?8o7Z2Z$B43\V@Y^-XrIDlE5dQQ>9a7k"S^NQ6+++A)6W3QGSq0)38.*bMBp6sVIE#1GH6qN"XonB^@gIPdSeLM%BUl.BRg>!_N+l:$*=`(o&bdrP.RT3qnA[6J14Fd`_;;mTc:bQcuWS#I=3i'GD=WFVthVgm[(87-U&-Jd]WHliPU^B_Y]MM/erjgMu;SL3/*mlWE?9Njf1+L^*0)jke)pjbN480gX/UYj!mYj]Wc[_]#YKS>Mqf%c^tqC7s&5s&=:T9u'e2>["(^'s!8BruP>OCHOK!n'bOO6;\N3u-(cOp1FdbjhK5Uh[EJAmL=0,P^*_F@DWM-1cR)(IpECJi)LrFdNJ2=G4q'*k%6HB2lh/K9BdoiD2bh-@NL<.':t%#N$;C`H.sH<H5'<B1j+QkZ<P^IK;`-hg8,a"RElSJntntgke%LTJ)DUF,%O[1(fBL*a[lGr9spc.Z'NBp4BGfi1Of9@JS/X%enFQ@8QoY<G]!ZdjoM[-OngF,3$C8c5VI=m%!)cAml6t&)<*6eP$0\MG,WEW+cJ'<>TfFlhNpnpkPA0=j\Km'hBZ><;+W^O.pi4L/n=@P!hD`>6rY>8VG<PGg,_X.7sq_+hoTQZ#6na-oUnO]V6!chdEk^YS7OO>=d:#\CT;dm>$Qng\PTQln*6@qe-*SY`peNV(P:FLZ1j@n;S%fC`f27s'[RZUT37c14R<#iJHUW'^"*rFb=#H3Z>j7^p6CP`N;V?VA]JI6!AQ0AD9-UR\u4K&VjL4W'&hAHs<9=jdl&@_u?RUW37h6T1@qHGNLc6G%hhpG"pVk2=J,&Q*5YFr9I,Fo!Q.l^+*=Ne6e21!$XtAJQ.Z8*Os'3#I2d:-r^T'brgf%mcgYpm7#tY>AZE?5P4lK3F0eaZM$;(jTpJ!7r;2.___S0NZ-;,58Xg_->b`MnH><c.J%d-KACM&2Z5\pI`sC((d(c)-9Emm=F9gJLf4OBnuMrldJNp9D>(?fTsp:KZq\&jnU&RNPk/PKj)5RmKp!hY)OE7ofX*.nHFF)@RLFr"+[/SIR,3<1I-pgo8e>tQ-"sbgs68g#S;CP#Kt^Y8W7&#.H/?BZ?[+%0+:O;`=b:X)"L-*18l*NgHJo&"bZaIb&o1j!/5s:4[_=YMVD:Dt$e7eh_T002V$MN_b.3$DXnDD>39!^B->_L!\N5ZsE`lWVQRj^.>rd:qcQ\rE.`;;DH1n.cVSjG!nQT;AP!BJGl<bMamr3"S=`$F*@p$'?b-U42^s.A07s01~>endstream
+<< /Type /Annot /Subtype /Link /Rect [42 241.5 212 253.5] /Border [0 0 0] /A << /S /URI /URI (https://unlivenews.com/) >> >>
 endobj
 xref
-0 16
+0 14
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000494 00000 n 
-0000000694 00000 n 
-0000000875 00000 n 
-0000001056 00000 n 
-0000001228 00000 n 
-0000001398 00000 n 
-0000001567 00000 n 
-0000001828 00000 n 
-0000001898 00000 n 
-0000002193 00000 n 
-0000002254 00000 n 
+0000000026 00000 n 
+0000000075 00000 n 
+0000000132 00000 n 
+0000000331 00000 n 
+0000000428 00000 n 
+0000000530 00000 n 
+0000005089 00000 n 
+0000005231 00000 n 
+0000005376 00000 n 
+0000005539 00000 n 
+0000005685 00000 n 
+0000005829 00000 n 
+0000005973 00000 n 
 trailer
-<<
-/ID 
-[<400fcab16997e6447892b1bfd691e3ab><400fcab16997e6447892b1bfd691e3ab>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 13 0 R
-/Root 12 0 R
-/Size 16
->>
+<< /Size 14 /Root 1 0 R >>
 startxref
-4252
+6114
 %%EOF
