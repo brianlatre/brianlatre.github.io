@@ -25,5 +25,7 @@ jobs:
           node --check semantic-worker.js
           node --check engineering-lab.js
           for file in assets/js/*.js; do node --check "$file"; done
+      - name: Assistant intent regression tests
+        run: node --test tests/assistant-intents.test.cjs
       - name: Portfolio integrity
         run: python -m unittest -v test_portfolio
