@@ -4,7 +4,8 @@ A static, English-language professional portfolio and interactive information re
 
 **Live site:** https://brianlatre.github.io/  
 **Engineering Lab:** https://brianlatre.github.io/#lab  
-**Printable CV:** https://brianlatre.github.io/cv.html
+**CV:** https://brianlatre.github.io/cv.html  
+**PDF download:** https://brianlatre.github.io/assets/documents/Brian-Latre-CV.pdf
 
 ## Project structure
 
@@ -22,7 +23,8 @@ A static, English-language professional portfolio and interactive information re
 - `test_portfolio.py`: offline corpus and site integrity checks.
 - `cv.html`: professional CV with a dark portfolio-matched screen view and dedicated single-column A4 print layout.
 - `assets/css/cv.css`: CV screen, mobile and print styles.
-- `assets/js/cv.js`: print control.
+- `assets/documents/Brian-Latre-CV.pdf`: independently typeset A4 CV, downloadable without JavaScript.
+- `scripts/build_cv.py`: reproducible PDF generator (requires ReportLab). Update both CV formats when career information changes.
 
 ## Run locally
 
