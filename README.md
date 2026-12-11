@@ -1,0 +1,46 @@
+# Brian Latre — Engineering Portfolio
+
+A static, English-language professional portfolio and interactive information retrieval demonstration.
+
+**Live site:** https://brianlatre.github.io/  
+**Engineering Lab:** https://brianlatre.github.io/#lab  
+**Printable CV:** https://brianlatre.github.io/cv.html
+
+## Project structure
+
+- `index.html`: portfolio UI, navigation and browser-only assistant.
+- `semantic-worker.js`: quantized MiniLM inference in a Web Worker; separate personal and technical corpora.
+- `engineering-lab.js`: BM25, reciprocal rank fusion, PCA projection and evaluation UI.
+- `lab-corpus.json`: original synthetic software-engineering documents and author-labelled evaluation queries.
+- `retrieval_reference.py`: dependency-free Python reference for lexical ranking, rank fusion and evaluation metrics.
+- `test_portfolio.py`: offline corpus and site integrity checks.
+- `cv.html`: printable CV.
+
+## Run locally
+
+Requires Python 3.10+ and a modern browser.
+
+```bash
+python -m http.server 8000
+```
+
+Open http://localhost:8000. Running the semantic demo downloads model and runtime files from third-party hosts. Queries are processed locally. No API key or application backend is required.
+
+## Python reference and verification
+
+```bash
+python -m unittest -v retrieval_reference test_portfolio
+python retrieval_reference.py
+```
+
+The Python module provides a reference for BM25, reciprocal rank fusion and evaluation metrics. It does **not** run the browser's MiniLM inference or PCA projection. The command-line evaluation measures the lexical baseline only; the browser compares all three methods.
+
+## Evaluation methodology
+
+The technical corpus contains 24 original educational passages and eight manually labelled queries. BM25 and dense retrieval rank the same passages. Hybrid retrieval uses reciprocal rank fusion (k=60). Evaluation reports mean Precision@3, mean reciprocal rank and nDCG@3 against binary relevance labels.
+
+These are illustrative, author-defined relevance judgments, not an independently validated dataset or a production benchmark. Latencies exclude model initialization and are specific to the visitor's device.
+
+## Scope
+
+The public portfolio and its educational code are separate from professional client systems and privately maintained independent product repositories. No private implementation details are included.
