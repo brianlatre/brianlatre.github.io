@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brianlatre.github.io/sitemap.xml
