@@ -8,7 +8,11 @@ A static, English-language professional portfolio and interactive information re
 
 ## Project structure
 
-- `index.html`: portfolio UI, navigation and browser-only assistant.
+- `index.html`: static, indexable portfolio markup.
+- `assets/css/`: styles split into foundational, interface, lab, refinement and responsive layers, in cascade order.
+- `assets/js/navigation.js`: navigation, product selection and command palette.
+- `assets/js/reactor.js`: animated canvas and motion controls.
+- `assets/js/assistant.js`: assistant dialog, intent handling, and worker communication.
 - `semantic-worker.js`: quantized MiniLM inference in a Web Worker; separate personal and technical corpora.
 - `engineering-lab.js`: BM25, reciprocal rank fusion, PCA projection and evaluation UI.
 - `lab-corpus.json`: original synthetic software-engineering documents and author-labelled evaluation queries.

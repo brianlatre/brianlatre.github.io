@@ -14,6 +14,7 @@ class Page(HTMLParser):
         self.ids = []
         self.links = []
         self.scripts = []
+        self.styles = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -24,6 +25,8 @@ class Page(HTMLParser):
             self.links.append(attrs["href"])
         if tag == "script" and "src" in attrs:
             self.scripts.append(attrs["src"])
+        if tag == "link" and attrs.get("rel") == "stylesheet" and "href" in attrs:
+            self.styles.append(attrs["href"])
 
 
 class PortfolioTests(unittest.TestCase):
@@ -44,7 +47,7 @@ class PortfolioTests(unittest.TestCase):
         for file in ("index.html", "cv.html"):
             page = Page(ROOT / file)
             self.assertEqual(len(page.ids), len(set(page.ids)))
-            for link in page.links + page.scripts:
+            for link in page.links + page.scripts + page.styles:
                 url = urlsplit(link)
                 if url.scheme or url.netloc:
                     continue
@@ -58,6 +61,12 @@ class PortfolioTests(unittest.TestCase):
         for identifier in ("overview", "experience", "projects", "expertise",
                            "lab", "contact", "holo", "lab-benchmark", "benchmark-body"):
             self.assertIn(identifier, page.ids)
+
+    def test_frontend_separation(self):
+        page = Page(ROOT / "index.html")
+        self.assertIn("assets/js/assistant.js", page.scripts)
+        self.assertIn("assets/css/responsive.css", page.styles)
+        self.assertIn("mcp-title", page.ids)
 
     def test_cv_present(self):
         self.assertIn("Python", (ROOT / "cv.html").read_text(encoding="utf-8"))

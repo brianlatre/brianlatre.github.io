@@ -1,0 +1,49 @@
+(function(){
+const dialog=document.getElementById('assistant-dialog'),open=document.getElementById('assistant-open'),input=document.getElementById('assistant-input'),log=document.getElementById('assistant-log');
+function append(kind,value,href,link,evidence){const box=document.createElement('div');box.className=kind==='user'?'assistant-user':'assistant-reply';const title=document.createElement('span');title.className='mono';title.textContent=kind==='user'?'YOU':'BL / GUIDE';const p=document.createElement('p');p.textContent=value;box.append(title,p);if(href){const a=document.createElement('a');a.href=href;a.textContent=link+' ↗';a.addEventListener('click',()=>dialog.close());box.append(a)}if(evidence){const meta=document.createElement('small');meta.className='nlp-evidence';meta.textContent=evidence;box.append(meta)}const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;log.append(box);if(kind==='user'||atBottom)log.scrollTop=log.scrollHeight}
+const answers=[
+{test:/\bmcp\b|model context protocol/,text:'Brian has developed two Model Context Protocol (MCP) implementations: one in a professional context and another for his own websites.',href:'#expertise',link:'Explore MCP experience'},
+{test:/compatiblessd|ssd|hardware/,text:'CompatibleSSD translates hardware specifications and rule-based checks into practical SSD compatibility guidance. The public website is accessible; its source code is private.',href:'#projects/1',link:'Explore CompatibleSSD'},
+{test:/howtosettings|guide|settings/,text:'HowToSettings uses information from official help centers and AI-assisted workflows to prepare technical guides for a static Nuxt website.',href:'#projects/2',link:'Explore HowToSettings'},
+{test:/unlive|news|publishing/,text:'Unlive News combines source ingestion, feeds and AI-assisted editorial workflows with publishing and content organization.',href:'#projects/3',link:'Explore Unlive News'},
+{test:/contact|email|linkedin|hire|hiring|job offer|remote|opportunit/,text:'Brian is currently employed and selectively open to strong remote backend opportunities, particularly with international engineering teams. Contact links are available in the Communications module.',href:'#contact',link:'Open contact channels'},
+{test:/source code|open.source|private|repositories/,text:'Brian’s independent products have public websites but privately maintained source code. The portfolio links to the products rather than their private repositories.',href:'#projects',link:'View public products'},
+{test:/ntt|current|experience|career|alumbra|work history|employ|job/,text:'Brian is a Software Engineer at NTT DATA Europe & Latam since February 2026, working on Python services for enterprise search and NLP. Previously, he was a Software Developer at Alumbra Energía from June 2023 to February 2026.',href:'#experience',link:'Open career archive'},
+{test:/tech|stack|python|fastapi|docker|search|nlp|database|api|postgres|elastic|skill|tool|language/,text:'His core toolkit includes Python, FastAPI, Falcon, PostgreSQL, Elasticsearch and Docker, with experience in NLP, infrastructure and Vue/Nuxt frontends.',href:'#expertise',link:'Open technology map'},
+{test:/product|project|website|portfolio|built/,text:'Three independent products are showcased here: CompatibleSSD (hardware compatibility), HowToSettings (technical guides) and Unlive News (publishing workflows).',href:'#projects',link:'Open product archive'},
+{test:/brian|who|what.*do|about|engineer|developer|background/,text:'Brian Latre is a backend software engineer based in Spain. He builds Python production services, works on enterprise search and NLP, and develops independent digital products.',href:'#overview',link:'Open overview'}
+];
+
+const state=document.getElementById('nlp-state'),detail=document.getElementById('nlp-detail'),progress=document.getElementById('nlp-progress'),mode=document.getElementById('nlp-mode');
+const controls=[document.querySelector('#assistant-form button'),...document.querySelectorAll('[data-prompt]')];
+let worker=null,basic=false,ready=false,busy=false,pending=null,seq=0,timer=null;
+function status(text,description,percent){state.textContent=text;detail.textContent=description;progress.hidden=percent===undefined;if(percent!==undefined){if(percent===null)progress.removeAttribute('value');else progress.value=Math.max(0,Math.min(100,percent))}}
+function lock(value){busy=value;controls.forEach(b=>b.disabled=value)}
+function fallback(q){const a=answers.find(a=>a.test.test(q.toLowerCase()));if(a)append('assistant',a.text,a.href,a.link,'BASIC / KEYWORD MATCH');else append('assistant','Basic mode could not match this question. Try current role, technology stack, projects or contact.',null,null,'BASIC / NO MATCH')}
+function focusInput(){if(dialog.open&&!matchMedia('(max-width: 700px), (pointer: coarse)').matches)input.focus({preventScroll:true})}
+function finish(){clearTimeout(timer);pending=null;lock(false);focusInput()}
+function stopWorker(){if(worker)worker.terminate();worker=null;ready=false}
+function fail(){stopWorker();basic=true;mode.textContent='Retry semantic mode';status('BASIC MODE / FALLBACK','Model unavailable in this browser or connection. Keyword matching is active.');if(pending)fallback(pending.q);finish()}
+function createWorker(){
+ worker=new Worker(new URL('semantic-worker.js',document.baseURI),{type:'module',name:'bl-semantic-engine'});
+ const current=worker;
+ worker.onerror=()=>{if(worker===current)fail()};
+ worker.onmessage=e=>{if(worker!==current)return;const m=e.data;
+ if(m.type==='progress')status('SEMANTIC ENGINE / DOWNLOADING','Downloading quantized model weights ('+m.percent+'%).',m.percent);
+ else if(m.type==='indexing')status('SEMANTIC ENGINE / INDEXING','Generating embeddings for the public knowledge base…',null);
+ else if(m.type==='ready'){ready=true;status('SEMANTIC ENGINE / ONLINE',m.count+' knowledge records · '+m.dimensions+' dimensions · WASM · local inference');if(pending){clearTimeout(timer);timer=setTimeout(fail,45000)}}
+ else if(m.type==='error')fail();
+ else if(m.type==='answer'&&pending&&m.id===pending.id){if(m.match)append('assistant',m.match[0],m.match[1],m.match[2],'SEMANTIC RETRIEVAL · COSINE '+m.score.toFixed(2)+' · '+m.ms+' MS');else append('assistant','I did not find a sufficiently relevant answer in the public portfolio. Try rephrasing or asking about a specific technology, role or project.',null,null,'SEMANTIC RETRIEVAL / NO RELIABLE MATCH');finish()}
+ };
+}
+mode.addEventListener('click',()=>{if(!basic){stopWorker();basic=true;mode.textContent='Enable semantic mode';status('BASIC MODE / ACTIVE','Fast keyword matching. No model download.');if(pending)fallback(pending.q);finish()}else{basic=false;mode.textContent='Use basic mode';status('SEMANTIC ENGINE / STANDBY','The next question will load the model if needed.')}});
+function ask(q){q=q.trim().slice(0,160);if(!q||busy)return;append('user',q);input.value='';const plain=q.toLowerCase().replace(/[!?.]+$/,'').trim();if(/^(hi|hello|hey|good morning|good evening|hola|buenas|buenos días|buenas tardes)$/.test(plain)){append('assistant',/^(hola|buen)/.test(plain)?'¡Hola! Puedes preguntarme por la experiencia, las tecnologías o los productos de Brian. Las búsquedas semánticas funcionan mejor en inglés.':'Hello! I can help you explore Brian’s career, technical skills, products or the Engineering Lab.',null,null,'CONVERSATIONAL INTENT');focusInput();return}if(/^(thanks|thank you|cheers|gracias|muchas gracias)$/.test(plain)){append('assistant',plain.includes('gracias')?'¡De nada!':'You’re welcome!',null,null,'CONVERSATIONAL INTENT');focusInput();return}if(/^(open|show|go to|launch) (the )?(engineering )?lab$/.test(plain)){append('assistant','The Engineering Lab compares lexical, semantic and hybrid retrieval on real embeddings.','#lab','Open Engineering Lab','NAVIGATION INTENT');focusInput();return}if(/\bmcp\b|model context protocol/i.test(q)){append('assistant',answers[0].text,answers[0].href,answers[0].link,'PORTFOLIO / MCP');focusInput();return}if(basic){fallback(q);focusInput();return}pending={id:++seq,q};lock(true);try{if(!worker){status('SEMANTIC ENGINE / INITIALIZING','Loading Transformers.js and model files…',null);createWorker()}timer=setTimeout(fail,ready?45000:180000);worker.postMessage({type:'query',id:pending.id,query:q})}catch(e){fail()}}
+
+function fitDialog(){if(!dialog.open)return;const vv=window.visualViewport;dialog.style.setProperty('--chat-height',Math.round(vv?vv.height:window.innerHeight)+'px');dialog.style.setProperty('--chat-top',Math.round(vv?vv.offsetTop:0)+'px')}
+function show(q){if(!dialog.open){dialog.showModal();document.documentElement.classList.add('assistant-open');fitDialog();document.getElementById('assistant-close').focus({preventScroll:true})}if(q)ask(q);else focusInput()}
+dialog.addEventListener('close',()=>{document.documentElement.classList.remove('assistant-open');dialog.style.removeProperty('--chat-height');dialog.style.removeProperty('--chat-top')});
+window.visualViewport?.addEventListener('resize',fitDialog);
+window.visualViewport?.addEventListener('scroll',fitDialog);
+window.addEventListener('resize',fitDialog);
+if(typeof dialog.showModal==='function'){open.hidden=false;open.addEventListener('click',()=>show());document.getElementById('assistant-close').addEventListener('click',()=>dialog.close());document.querySelectorAll('[data-ask]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>show(b.dataset.ask))});document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.prompt)));document.getElementById('assistant-form').addEventListener('submit',e=>{e.preventDefault();ask(input.value)});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}})}
+})();

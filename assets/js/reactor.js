@@ -1,0 +1,20 @@
+(function(){
+const canvas=document.getElementById('holo'),stage=document.getElementById('orbit-stage'),motion=document.getElementById('motion-toggle'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let ctx=canvas.getContext('2d'),W=0,H=0,dpr=1,angle=.4,tilt=.25,tx=0,ty=0,paused=reduced.matches,frame=0,last=0;
+const TAU=Math.PI*2;
+const points=Array.from({length:1050},(_,i)=>{const y=1-2*(i+.5)/1050,r=Math.sqrt(1-y*y),a=i*2.399963229728653;return [r*Math.cos(a),y,r*Math.sin(a)]});
+const grid=[];for(let i=1;i<12;i++){const p=Math.PI*i/12;grid.push(Array.from({length:101},(_,j)=>{const t=TAU*j/100;return [Math.sin(p)*Math.cos(t),Math.cos(p),Math.sin(p)*Math.sin(t)]}))}for(let i=0;i<16;i++){const a=TAU*i/16;grid.push(Array.from({length:65},(_,j)=>{const p=Math.PI*j/64;return [Math.sin(p)*Math.cos(a),Math.cos(p),Math.sin(p)*Math.sin(a)]}))}
+function rotate(p){let [x,y,z]=p;const c=Math.cos(angle+tx),s=Math.sin(angle+tx),cx=Math.cos(tilt+ty),sx=Math.sin(tilt+ty);[x,z]=[x*c+z*s,-x*s+z*c];[y,z]=[y*cx-z*sx,y*sx+z*cx];return[x,y,z]}
+function draw(){if(!ctx||!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);const R=Math.min(W,H)*.275,CX=W/2,CY=H/2;
+function proj(p){const q=rotate(p),f=3.9/(3.9-q[2]);return [CX+q[0]*R*f,CY-q[1]*R*f,q[2]]}
+const glow=ctx.createRadialGradient(CX,CY,R*.15,CX,CY,R*1.6);glow.addColorStop(0,'rgba(85,184,220,.12)');glow.addColorStop(.6,'rgba(60,174,217,.07)');glow.addColorStop(1,'rgba(60,174,217,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+for(const line of grid){const q=line.map(proj);for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i],z=(a[2]+b[2])/2;ctx.strokeStyle='rgba(111,217,250,'+(z>=0?.12+.25*z:.035)+')';ctx.lineWidth=z>=0?.8:.55;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}
+const cloud=points.map(proj).sort((a,b)=>a[2]-b[2]);for(const q of cloud){const z=q[2],a=z>0?.25+z*.65:.07;ctx.fillStyle='rgba(148,235,255,'+a+')';ctx.beginPath();ctx.arc(q[0],q[1],z>0?1.1+z*.65:.7,0,TAU);ctx.fill()}
+for(let ring=0;ring<2;ring++){const radius=R*(1.34+ring*.12);ctx.lineWidth=ring?1:1.8;for(let i=0;i<72;i++){const a=i*TAU/72+(ring?angle*.2:-angle*.35);if(i%6===0){ctx.strokeStyle=ring?'rgba(246,192,132,.72)':'rgba(150,232,255,.82)';ctx.beginPath();ctx.arc(CX,CY,radius,a,a+.045);ctx.stroke()}else if(i%3===0){ctx.strokeStyle='rgba(119,205,238,.36)';ctx.beginPath();ctx.moveTo(CX+Math.cos(a)*radius,CY+Math.sin(a)*radius);ctx.lineTo(CX+Math.cos(a)*(radius-6),CY+Math.sin(a)*(radius-6));ctx.stroke()}}}
+}
+function animate(t){frame=0;if(paused||document.hidden||stage.closest('.view')&&!stage.closest('.view').classList.contains('active')){last=0;return}const dt=last?Math.min(t-last,45):16;last=t;angle+=dt*.00012;draw();frame=requestAnimationFrame(animate)}
+function refresh(){draw();if(!paused&&!frame&&!document.hidden)frame=requestAnimationFrame(animate)}
+function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);refresh()}
+function setMotion(value){paused=value;motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'Resume motion':'Pause motion';if(paused&&frame){cancelAnimationFrame(frame);frame=0}last=0;refresh()}
+if(ctx){motion.hidden=false;setMotion(paused);motion.addEventListener('click',()=>setMotion(!paused));if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);resize();window.addEventListener('hashchange',()=>requestAnimationFrame(resize));document.addEventListener('visibilitychange',refresh);if(reduced.addEventListener)reduced.addEventListener('change',e=>setMotion(e.matches));if(matchMedia('(pointer:fine)').matches){stage.addEventListener('pointermove',e=>{if(paused)return;const b=stage.getBoundingClientRect();tx=(e.clientX/b.width-b.left/b.width-.5)*.8;ty=(e.clientY/b.height-b.top/b.height-.5)*.55});stage.addEventListener('pointerleave',()=>{tx=0;ty=0})}}
+})();
