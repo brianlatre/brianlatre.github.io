@@ -20,7 +20,9 @@ A static, English-language professional portfolio and interactive information re
 - `lab-corpus.json`: original synthetic software-engineering documents and author-labelled evaluation queries.
 - `retrieval_reference.py`: dependency-free Python reference for lexical ranking, rank fusion and evaluation metrics.
 - `test_portfolio.py`: offline corpus and site integrity checks.
-- `cv.html`: printable CV.
+- `cv.html`: professional CV with a dark portfolio-matched screen view and dedicated single-column A4 print layout.
+- `assets/css/cv.css`: CV screen, mobile and print styles.
+- `assets/js/cv.js`: print control.
 
 ## Run locally
 

@@ -69,4 +69,12 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("mcp-title", page.ids)
 
     def test_cv_present(self):
-        self.assertIn("Python", (ROOT / "cv.html").read_text(encoding="utf-8"))
+        source = (ROOT / "cv.html").read_text(encoding="utf-8")
+        self.assertIn("Python", source)
+        page = Page(ROOT / "cv.html")
+        self.assertIn("print-cv", page.ids)
+        self.assertIn("assets/css/cv.css", [urlsplit(src).path for src in page.styles])
+        self.assertIn("assets/js/cv.js", [urlsplit(src).path for src in page.scripts])
+        css = (ROOT / "assets/css/cv.css").read_text(encoding="utf-8")
+        self.assertIn("@media print", css)
+        self.assertIn("size:A4", css)
